@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --black: #0a0908;
+  --jet-black: #22333b;
+  --almond-cream: #eae0d5;
+  --khaki-beige: #c6ac8f;
+  --stone-brown: #5e503f;
+}
+
+@theme {
+  --color-obsidian: #0a0908;
+  --color-jet: #22333b;
+  --color-cream: #eae0d5;
+  --color-khaki: #c6ac8f;
+  --color-stone: #5e503f;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--black);
+    color: var(--almond-cream);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--black);
+    color: var(--almond-cream);
+    -webkit-tap-highlight-color: rgba(198, 172, 143, 0.2);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  /* Accessible focus ring in khaki beige */
+  :focus-visible {
+    outline: 1.5px solid var(--khaki-beige);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural grain texture overlay for luxury editorial surfaces */
+.surface-grain {
+  position: relative;
+}
+
+.surface-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(234, 224, 213, 0.7) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+/* Hairline editorial rules */
+.hairline-dark {
+  border-color: rgba(198, 172, 143, 0.18);
+}
+
+.hairline-light {
+  border-color: rgba(34, 51, 59, 0.16);
+}
+
+/* Refined button underline & fill hover */
+.btn-primary-light {
+  background-color: var(--khaki-beige);
+  color: var(--black);
+  border: 1px solid var(--khaki-beige);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary-light:hover {
+  background-color: var(--almond-cream);
+  border-color: var(--almond-cream);
+  color: var(--black);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--almond-cream);
+  border: 1px solid rgba(234, 224, 213, 0.45);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--almond-cream);
+  color: var(--black);
+  border-color: var(--almond-cream);
+}
+
+.btn-primary-dark {
+  background-color: var(--jet-black);
+  color: var(--almond-cream);
+  border: 1px solid var(--jet-black);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary-dark:hover {
+  background-color: var(--black);
+  border-color: var(--black);
+  color: var(--almond-cream);
+}
+
+/* Editorial link underline hover */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stone-brown);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--khaki-beige);
+}
+
+/* Hide scrollbar for horizontal mobile category ribbons */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
